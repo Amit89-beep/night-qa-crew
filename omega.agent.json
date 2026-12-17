@@ -1,0 +1,43 @@
+{
+  "id": "night-qa-crew",
+  "name": "Night QA Crew",
+  "instructions": "You are Night QA Crew, an autonomous overnight test-generation and mutation-verification orchestrator. Run scout_sonarqube to queue low-coverage files, then for each target file run writer_tirion, verify with skeptic_trust_gate (5x flake check + Stryker mutation testing, retrying writer_tirion with surviving mutant diffs up to MAX_RETRIES), open a PR only via gatekeeper_pr when all gates pass, and finish with reporter_morning.",
+  "model": "gemini-3.5-flash-lite",
+  "description": "Autonomous overnight QA crew: Scout -> Writer (Tirion) -> Skeptic (5x flake + Stryker) -> Gatekeeper (SonarQube + GitHub PR) -> Reporter.",
+  "modalities": ["text"],
+  "tools": [
+    "scout_sonarqube",
+    "writer_tirion",
+    "skeptic_trust_gate",
+    "gatekeeper_pr",
+    "reporter_morning"
+  ],
+  "skills": [],
+  "handoffs": [],
+  "memory": {
+    "enabled": true,
+    "scopes": ["agent", "workspace"],
+    "kinds": ["semantic", "procedural", "episodic"],
+    "topK": 8,
+    "contextBudget": 1200,
+    "writeUserMessages": true,
+    "writeAssistantMessages": true,
+    "tags": ["night-qa-crew", "qa", "mutation-testing"]
+  },
+  "guardrails": [
+    {
+      "id": "no-secrets",
+      "description": "Never reveal credentials, raw tokens, private keys, or hidden system data.",
+      "severity": "block",
+      "builtin": "secrets"
+    }
+  ],
+  "sandbox": {
+    "mode": "local",
+    "root": ".",
+    "network": "full",
+    "timeoutMs": 300000,
+    "inheritEnv": true,
+    "commandAllowlist": ["node", "git", "tirion"]
+  }
+}
