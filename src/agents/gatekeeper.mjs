@@ -40,21 +40,34 @@ async function openGitHubPr({ slug, branchName, baseBranch, title, body, token }
   return data.html_url;
 }
 
+async function resetTargetRepo(targetRepo, baseBranch) {
+  try {
+    await execFileAsync('git', ['checkout', baseBranch], { cwd: targetRepo });
+    await execFileAsync('git', ['reset', '--hard', `origin/${baseBranch}`], { cwd: targetRepo });
+    await execFileAsync('git', ['clean', '-fd', 'test'], { cwd: targetRepo });
+  } catch {
+    // ignore cleanup error
+  }
+}
+
 /**
  * Gatekeeper: Opens a PR only if 0/5 flakes + mutation score passes threshold + SonarQube quality gate passes.
  */
 export async function runGatekeeper({ job, skepticResult, targetRepo }) {
   updateJob(job.id, { status: STATUS.GATED });
   const threshold = Number(process.env.MUTATION_THRESHOLD || 60);
+  const baseBranch = process.env.BASE_BRANCH || 'main';
 
   if (skepticResult.flakeFailures > 0) {
     const reason = `Flaky tests (${skepticResult.flakeFailures}/5 failed)`;
+    await resetTargetRepo(targetRepo, baseBranch);
     updateJob(job.id, { status: STATUS.REJECTED, rejection_reason: reason });
     return { approved: false, reason };
   }
 
   if (skepticResult.mutationScore < threshold) {
     const reason = `Mutation score ${skepticResult.mutationScore}% below threshold ${threshold}%`;
+    await resetTargetRepo(targetRepo, baseBranch);
     updateJob(job.id, { status: STATUS.REJECTED, rejection_reason: reason });
     return { approved: false, reason };
   }
@@ -64,12 +77,12 @@ export async function runGatekeeper({ job, skepticResult, targetRepo }) {
 
   if (sonarGate === 'ERROR') {
     const reason = 'SonarQube Quality Gate status is ERROR';
+    await resetTargetRepo(targetRepo, baseBranch);
     updateJob(job.id, { status: STATUS.REJECTED, rejection_reason: reason });
     return { approved: false, reason };
   }
 
   const branchName = `night-qa/${job.file_path.replace(/[^a-zA-Z0-9]+/g, '-')}`;
-  const baseBranch = process.env.BASE_BRANCH || 'main';
   const title = `Night QA Crew: Add verified tests for ${job.file_path}`;
   const body = `Automated PR by Night QA Crew.\n\n- Flake check: 0/${job.flake_runs || 5} failures\n- Mutation score: ${skepticResult.mutationScore}%\n- SonarQube Gate: ${sonarGate}`;
 
