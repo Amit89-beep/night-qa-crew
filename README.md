@@ -19,12 +19,16 @@ flowchart LR
 - **Zero-Trust Verification (Skeptic):** Every generated test runs **5x** to catch flakiness (`0/5` required) and undergoes file-scoped **Stryker** mutation testing (`npx stryker run --mutate <file>`). Surviving mutant diffs are fed back to **Writer** via `tirion --resume`.
 - **Quality Gating (SonarQube Cloud):** **Gatekeeper** verifies the SonarQube Cloud Quality Gate before opening a GitHub PR—and logs every rejected file with an explicit reason in **"What I Rejected and Why"**.
 
-## Verified Results on [`Amit89-beep/ufo-nightcrew`](https://github.com/Amit89-beep/ufo-nightcrew)
-- **PR Opened:** [`#1` — `src/url.ts`](https://github.com/Amit89-beep/ufo-nightcrew/pull/1) (`0%` baseline coverage → `0/5` flakes, **`63.33%`** Stryker mutation score)
-- **Trust Gate Rejections Logged:**
+## Verified 6-Hour Unattended Results on [`Amit89-beep/ufo-nightcrew`](https://github.com/Amit89-beep/ufo-nightcrew)
+- **PRs Opened (`3`):**
+  - [`#1` — `src/url.ts`](https://github.com/Amit89-beep/ufo-nightcrew/pull/1): `0%` baseline → `0/5` flakes, **`63.33%`** mutation score
+  - [`#2` — `src/utils.ts`](https://github.com/Amit89-beep/ufo-nightcrew/pull/2): `73.8%` baseline → `0/5` flakes, **`83.52%`** mutation score
+  - [`#3` — `src/query.ts`](https://github.com/Amit89-beep/ufo-nightcrew/pull/3): `75.9%` baseline → `0/5` flakes, **`85.9%`** mutation score
+- **Trust Gate Rejections Logged (`3`):**
   - `src/punycode.ts`: Rejected (`59.77%` mutation score `< 60%` threshold)
   - `src/encoding.ts`: Rejected (`5/5` flake failures)
-- **Total Run Cost:** `656,284` tokens (**`$0.0600`**)
+  - `src/parse.ts`: Rejected (no net-new changes needed over existing `test/parse.test.ts`, `77.3%` mutation score)
+- **Total 6-Hour Cost:** `1,213,092` tokens (**`$0.1119`**) | **Log:** [`logs/night-run-6h.log`](logs/night-run-6h.log)
 
 ## Tech Stack
 - **Orchestrator:** `@future-agi/omega-core` (`OmegaRuntime` + `omega.agent.json`)
