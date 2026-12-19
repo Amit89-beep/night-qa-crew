@@ -40,7 +40,7 @@ async function openGitHubPr({ slug, branchName, baseBranch, title, body, token }
   return data.html_url;
 }
 
-async function resetTargetRepo(targetRepo, baseBranch) {
+export async function resetTargetRepo(targetRepo, baseBranch = process.env.BASE_BRANCH || 'main') {
   try {
     await execFileAsync('git', ['checkout', baseBranch], { cwd: targetRepo });
     await execFileAsync('git', ['reset', '--hard', `origin/${baseBranch}`], { cwd: targetRepo });

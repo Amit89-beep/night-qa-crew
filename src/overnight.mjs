@@ -4,7 +4,7 @@ import { claimNextJob, getAllJobs, recoverInFlightJobs, STATUS, updateJob } from
 import { runScout } from './agents/scout.mjs';
 import { runWriter } from './agents/writer.mjs';
 import { runSkeptic } from './agents/skeptic.mjs';
-import { runGatekeeper } from './agents/gatekeeper.mjs';
+import { resetTargetRepo, runGatekeeper } from './agents/gatekeeper.mjs';
 import { runReporter } from './agents/reporter.mjs';
 
 const LOG_DIR = path.resolve(process.cwd(), 'logs');
@@ -59,6 +59,7 @@ async function processOneJob(targetRepo, maxRetries) {
     );
   } catch (err) {
     log(`[Orchestrator] ERROR on ${job.file_path}: ${err.message}`);
+    await resetTargetRepo(targetRepo);
     updateJob(job.id, { status: STATUS.REJECTED, rejection_reason: err.message });
   }
   return true;
