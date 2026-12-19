@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.mjs",
+    "overnight": "node --env-file-if-exists=.env src/overnight.mjs",
     "omega": "node --env-file-if-exists=.env src/omega-runner.mjs",
     "validate": "omega validate --spec omega.agent.json --json",
     "scout": "node --env-file-if-exists=.env src/agents/scout.mjs",
