@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Night QA Crew — Morning Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.55; color: #0f172a; background: #f8fafc; }
+    .brief { background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #2563eb; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .brief h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+    .brief ul { margin: 0; padding-left: 1.25rem; }
+    .brief li { margin: 0.35rem 0; }
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.5rem 0; }
+    .card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; background: #ffffff; }
+    .card h3 { margin: 0 0 0.25rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
+    .card p { margin: 0; font-size: 1.5rem; font-weight: 700; color: #0f172a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: #ffffff; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 0.65rem 0.85rem; text-align: left; font-size: 0.92rem; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .badge-done { color: #15803d; font-weight: 600; }
+    .badge-rejected { color: #b91c1c; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Night QA Crew — Morning Report</h1>
+  <p style="color:#64748b;margin-top:-0.5rem;">Generated 2026-12-21T05:05:29.482Z &middot; Target: <strong>Amit89-beep/ufo-nightcrew</strong></p>
+
+  <div class="brief">
+    <h2>Good morning. Here is what happened while you were away:</h2>
+    <ul>
+      <li><strong>3 verified pull request(s) opened</strong> (0/5 flakes, passing Stryker mutation gate)</li>
+      <li><strong>3 risky/unnecessary file(s) blocked</strong> by the Trust Gate</li>
+      <li><strong>Crash-safe SQLite checkpointing:</strong> Interrupted jobs recovered cleanly without re-running completed files</li>
+      <li><strong>SonarQube Quality Gate:</strong> Passed</li>
+      <li><strong>Total LLM cost:</strong> $0.1119 (1,213,092 tokens)</li>
+      <li><strong>Needs you:</strong> 3 pull request(s) ready to review &amp; approve</li>
+    </ul>
+  </div>
+
+  <div class="cards">
+    <div class="card"><h3>Files Queued</h3><p>6</p></div>
+    <div class="card"><h3>PRs Opened</h3><p>3</p></div>
+    <div class="card"><h3>Blocked by Gate</h3><p>3</p></div>
+    <div class="card"><h3>Total Cost</h3><p>$0.1119</p></div>
+  </div>
+
+  <h2>Job Ledger</h2>
+  <table>
+    <thead><tr><th>File</th><th>Status</th><th>Baseline Cov</th><th>Flakes</th><th>Mutation Score</th><th>PR / Rejection Reason</th></tr></thead>
+    <tbody>
+      <tr><td><code>src/url.ts</code></td><td class="badge-done">DONE</td><td>0%</td><td>0/5</td><td>63.33%</td><td><a href="https://github.com/Amit89-beep/ufo-nightcrew/pull/1" target="_blank">https://github.com/Amit89-beep/ufo-nightcrew/pull/1</a></td></tr>
+      <tr><td><code>src/punycode.ts</code></td><td class="badge-rejected">REJECTED</td><td>7.3%</td><td>0/5</td><td>59.77%</td><td>Mutation score 59.77% below threshold 60%</td></tr>
+      <tr><td><code>src/encoding.ts</code></td><td class="badge-rejected">REJECTED</td><td>73.5%</td><td>5/5</td><td>-%</td><td>Flaky tests (5/5 failed)</td></tr>
+      <tr><td><code>src/utils.ts</code></td><td class="badge-done">DONE</td><td>73.8%</td><td>0/5</td><td>83.52%</td><td><a href="https://github.com/Amit89-beep/ufo-nightcrew/pull/2" target="_blank">https://github.com/Amit89-beep/ufo-nightcrew/pull/2</a></td></tr>
+      <tr><td><code>src/query.ts</code></td><td class="badge-done">DONE</td><td>75.9%</td><td>0/5</td><td>85.9%</td><td><a href="https://github.com/Amit89-beep/ufo-nightcrew/pull/3" target="_blank">https://github.com/Amit89-beep/ufo-nightcrew/pull/3</a></td></tr>
+      <tr><td><code>src/parse.ts</code></td><td class="badge-rejected">REJECTED</td><td>85.1%</td><td>0/5</td><td>77.3%</td><td>PR creation failed: GitHub PR API 422: {"message":"Validation Failed","errors":[{"resource":"PullRequest","code":"custom","message":"No commits between main and night-qa/src-parse-ts"}],"documentation_url":"https://docs.github.com/rest/pulls/pulls#create-a-pull-request","status":"422"}</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>
