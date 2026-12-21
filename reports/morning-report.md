@@ -1,5 +1,7 @@
 # Night QA Crew — Morning Report (10:35 AM)
 
+![Night QA Crew — Morning Report Comic](morning-report-comic.jpg)
+
 Good morning. Here is what happened while you were away:
 - **3 verified pull request(s) opened** (0/5 flakes, 63.33%–85.9% Stryker mutation scores)
 - **3 risky/unnecessary file(s) blocked** by the Trust Gate
