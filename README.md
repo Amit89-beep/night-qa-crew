@@ -30,11 +30,13 @@ flowchart LR
   - `src/parse.ts`: Rejected (no net-new changes needed over existing `test/parse.test.ts`, `77.3%` mutation score)
 - **Total 6-Hour Cost:** `1,213,092` tokens (**`$0.1119`**) | **Log:** [`logs/night-run-6h.log`](logs/night-run-6h.log)
 
-## Tech Stack
-- **Orchestrator:** `@future-agi/omega-core` (`OmegaRuntime` + `omega.agent.json`)
-- **Test Writer:** `tirion` (`--prompt`, `--resume`, `--prompt-permission-mode fail-on-ask`, `--format result-json`)
-- **Mutation Testing:** Stryker (`@stryker-mutator/core` + `@stryker-mutator/vitest-runner`)
-- **Quality Gate & Risk Ranking:** SonarQube Cloud Web API
+## Tech Stack & AI Tools Used
+- **Coding Agent:** **Tirion** (`0.5.0.983` — `--prompt`, `--resume`, `--prompt-permission-mode fail-on-ask`, `--format result-json`)
+- **Orchestrator:** **Omega** (`@future-agi/omega-core` `1.4.1` — `OmegaRuntime` + `omega.agent.json`)
+- **LLM Models:** **Google Gemini** (`gemini-3.5-flash-lite` / `gemini-3.1-flash-lite` via `GEMINI_API_KEY`)
+- **Development Assistant:** **Antigravity** (used for scaffolding, debugging, and QA verification during the hackathon)
+- **Mutation Testing:** **Stryker** (`@stryker-mutator/core` + `@stryker-mutator/vitest-runner`)
+- **Quality Gate & Risk Ranking:** **SonarQube Cloud** Web API
 - **State Store:** Built-in `node:sqlite` (WAL mode)
 
 ## Quick Start

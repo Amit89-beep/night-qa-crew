@@ -1,0 +1,111 @@
+[2026-12-19T10:55:58.780Z] [Overnight] Starting 6-hour unattended Night QA Crew shift (poll every 20m).
+[2026-12-19T10:55:58.798Z] [Overnight] Recovered 1 interrupted in-flight job(s) back to QUEUED.
+[2026-12-19T10:55:58.799Z] [Overnight] --- Cycle #1 ---
+[2026-12-19T10:55:59.575Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T10:55:59.578Z] [Orchestrator] Claimed src/utils.ts (risk=26.2)
+[2026-12-19T10:55:59.578Z] [Writer] Running Tirion on src/utils.ts (attempt 1/3)
+[2026-12-19T10:59:45.260Z] [Overnight] Starting 6-hour unattended Night QA Crew shift (poll every 20m).
+[2026-12-19T10:59:45.268Z] [Overnight] Recovered 1 interrupted in-flight job(s) back to QUEUED.
+[2026-12-19T10:59:45.268Z] [Overnight] --- Cycle #1 ---
+[2026-12-19T10:59:46.262Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T10:59:46.264Z] [Orchestrator] Claimed src/utils.ts (risk=26.2)
+[2026-12-19T10:59:46.265Z] [Writer] Running Tirion on src/utils.ts (attempt 1/3)
+[2026-12-19T11:00:22.239Z] [Skeptic] Running 5x flake check + Stryker on src/utils.ts
+[2026-12-19T11:02:06.321Z] [Skeptic] Result for src/utils.ts: flakes=0/5, mutation=83.52%
+[2026-12-19T11:02:12.569Z] [Gatekeeper] APPROVED src/utils.ts -> https://github.com/Amit89-beep/ufo-nightcrew/pull/2
+[2026-12-19T11:02:12.595Z] [Heartbeat] Elapsed: 2m/360m | Ledger: {"DONE":2,"REJECTED":2,"QUEUED":2}
+[2026-12-19T11:02:12.596Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T11:22:12.612Z] [Overnight] --- Cycle #2 ---
+[2026-12-19T11:22:13.113Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T11:22:13.115Z] [Orchestrator] Claimed src/query.ts (risk=24.1)
+[2026-12-19T11:22:13.115Z] [Writer] Running Tirion on src/query.ts (attempt 1/3)
+[2026-12-19T11:22:55.011Z] [Skeptic] Running 5x flake check + Stryker on src/query.ts
+[2026-12-19T11:23:24.049Z] [Skeptic] Result for src/query.ts: flakes=0/5, mutation=85.9%
+[2026-12-19T11:23:29.489Z] [Gatekeeper] APPROVED src/query.ts -> https://github.com/Amit89-beep/ufo-nightcrew/pull/3
+[2026-12-19T11:23:29.491Z] [Heartbeat] Elapsed: 24m/360m | Ledger: {"DONE":3,"REJECTED":2,"QUEUED":1}
+[2026-12-19T11:23:29.492Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T11:43:29.498Z] [Overnight] --- Cycle #3 ---
+[2026-12-19T11:43:30.266Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T11:43:30.268Z] [Orchestrator] Claimed src/parse.ts (risk=22.35)
+[2026-12-19T11:43:30.269Z] [Writer] Running Tirion on src/parse.ts (attempt 1/3)
+[2026-12-19T11:44:01.597Z] [Skeptic] Running 5x flake check + Stryker on src/parse.ts
+[2026-12-19T11:44:37.078Z] [Skeptic] Result for src/parse.ts: flakes=0/5, mutation=77.3%
+[2026-12-19T11:44:41.485Z] [Gatekeeper] REJECTED src/parse.ts -> PR creation failed: GitHub PR API 422: {"message":"Validation Failed","errors":[{"resource":"PullRequest","code":"custom","message":"No commits between main and night-qa/src-parse-ts"}],"documentation_url":"https://docs.github.com/rest/pulls/pulls#create-a-pull-request","status":"422"}
+[2026-12-19T11:44:41.488Z] [Heartbeat] Elapsed: 45m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T11:44:41.488Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T12:04:41.490Z] [Overnight] --- Cycle #4 ---
+[2026-12-19T12:04:42.247Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T12:04:42.248Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T12:04:42.250Z] [Heartbeat] Elapsed: 65m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T12:04:42.250Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T12:24:42.263Z] [Overnight] --- Cycle #5 ---
+[2026-12-19T12:24:44.274Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T12:24:44.275Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T12:24:44.276Z] [Heartbeat] Elapsed: 85m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T12:24:44.277Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T12:44:44.285Z] [Overnight] --- Cycle #6 ---
+[2026-12-19T12:44:45.077Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T12:44:45.078Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T12:44:45.079Z] [Heartbeat] Elapsed: 105m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T12:44:45.080Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T13:04:45.087Z] [Overnight] --- Cycle #7 ---
+[2026-12-19T13:04:45.811Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T13:04:45.811Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T13:04:45.813Z] [Heartbeat] Elapsed: 125m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T13:04:45.813Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T13:24:45.826Z] [Overnight] --- Cycle #8 ---
+[2026-12-19T13:24:47.758Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T13:24:47.758Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T13:24:47.760Z] [Heartbeat] Elapsed: 145m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T13:24:47.760Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T13:44:47.773Z] [Overnight] --- Cycle #9 ---
+[2026-12-19T13:44:49.698Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T13:44:49.698Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T13:44:49.700Z] [Heartbeat] Elapsed: 165m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T13:44:49.700Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T14:04:49.708Z] [Overnight] --- Cycle #10 ---
+[2026-12-19T14:04:50.465Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T14:04:50.466Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T14:04:50.467Z] [Heartbeat] Elapsed: 185m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T14:04:50.468Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T14:24:50.470Z] [Overnight] --- Cycle #11 ---
+[2026-12-19T14:24:51.101Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T14:24:51.102Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T14:24:51.103Z] [Heartbeat] Elapsed: 205m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T14:24:51.104Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T14:44:51.105Z] [Overnight] --- Cycle #12 ---
+[2026-12-19T14:44:52.133Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T14:44:52.134Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T14:44:52.135Z] [Heartbeat] Elapsed: 225m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T14:44:52.136Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T15:04:52.151Z] [Overnight] --- Cycle #13 ---
+[2026-12-19T15:04:53.192Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T15:04:53.193Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T15:04:53.195Z] [Heartbeat] Elapsed: 245m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T15:04:53.196Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T15:24:53.211Z] [Overnight] --- Cycle #14 ---
+[2026-12-19T15:24:54.284Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T15:24:54.285Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T15:24:54.287Z] [Heartbeat] Elapsed: 265m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T15:24:54.287Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T15:44:54.292Z] [Overnight] --- Cycle #15 ---
+[2026-12-19T15:44:54.832Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T15:44:54.833Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T15:44:54.836Z] [Heartbeat] Elapsed: 285m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T15:44:54.837Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T16:04:54.855Z] [Overnight] --- Cycle #16 ---
+[2026-12-19T16:04:55.622Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T16:04:55.623Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T16:04:55.626Z] [Heartbeat] Elapsed: 305m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T16:04:55.626Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T16:24:55.644Z] [Overnight] --- Cycle #17 ---
+[2026-12-19T16:24:56.460Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T16:24:56.460Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T16:24:56.463Z] [Heartbeat] Elapsed: 325m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T16:24:56.463Z] [Overnight] Sleeping 20m until next cycle...
+[2026-12-19T16:44:56.469Z] [Overnight] --- Cycle #18 ---
+[2026-12-19T16:44:58.239Z] [Scout] Polled SonarQube Cloud: 6 candidate(s) in queue.
+[2026-12-19T16:44:58.240Z] [Overnight] No QUEUED jobs right now; waiting for next SonarQube poll.
+[2026-12-19T16:44:58.242Z] [Heartbeat] Elapsed: 345m/360m | Ledger: {"DONE":3,"REJECTED":3}
+[2026-12-19T16:44:58.243Z] [Overnight] Sleeping 15m until next cycle...
+[2026-12-19T16:59:45.280Z] [Overnight] Completed 6-hour unattended shift. Log saved at C:\Users\amitd\.gemini\antigravity\scratch\night-qa-crew\logs\night-run-6h.log
